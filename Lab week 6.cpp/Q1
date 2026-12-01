@@ -1,0 +1,187 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
+
+Node* head = NULL;
+
+void insertBeginning(int value) {
+    Node* n = new Node{value, NULL, head};
+
+    if (head != NULL)
+        head->prev = n;
+
+    head = n;
+}
+
+void insertEnd(int value) {
+    Node* n = new Node{value, NULL, NULL};
+
+    if (head == NULL) {
+        head = n;
+        return;
+    }
+
+    Node* temp = head;
+
+    while (temp->next != NULL)
+        temp = temp->next;
+
+    temp->next = n;
+    n->prev = temp;
+}
+
+void insertAfter(int key, int value) {
+    Node* temp = head;
+
+    while (temp != NULL && temp->data != key)
+        temp = temp->next;
+
+    if (temp == NULL) {
+        cout << "Node not found\n";
+        return;
+    }
+
+    Node* n = new Node{value, temp, temp->next};
+
+    if (temp->next != NULL)
+        temp->next->prev = n;
+
+    temp->next = n;
+}
+
+void insertBefore(int key, int value) {
+    Node* temp = head;
+
+    while (temp != NULL && temp->data != key)
+        temp = temp->next;
+
+    if (temp == NULL) {
+        cout << "Node not found\n";
+        return;
+    }
+
+    Node* n = new Node{value, temp->prev, temp};
+
+    if (temp->prev != NULL)
+        temp->prev->next = n;
+    else
+        head = n;
+
+    temp->prev = n;
+}
+
+void deleteNode(int key) {
+    Node* temp = head;
+
+    while (temp != NULL && temp->data != key)
+        temp = temp->next;
+
+    if (temp == NULL) {
+        cout << "Node not found\n";
+        return;
+    }
+
+    if (temp->prev != NULL)
+        temp->prev->next = temp->next;
+    else
+        head = temp->next;
+
+    if (temp->next != NULL)
+        temp->next->prev = temp->prev;
+
+    delete temp;
+    cout << "Node deleted\n";
+}
+
+void search(int key) {
+    Node* temp = head;
+
+    while (temp != NULL) {
+        if (temp->data == key) {
+            cout << "Node found\n";
+            return;
+        }
+        temp = temp->next;
+    }
+
+    cout << "Node not found\n";
+}
+
+void display() {
+    Node* temp = head;
+
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
+
+    cout << "NULL\n";
+}
+
+int main() {
+    int choice, value, key;
+
+    do {
+        cout << "\n1. Insert Beginning";
+        cout << "\n2. Insert End";
+        cout << "\n3. Insert After";
+        cout << "\n4. Insert Before";
+        cout << "\n5. Delete Node";
+        cout << "\n6. Search Node";
+        cout << "\n7. Display";
+        cout << "\n8. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value: ";
+                cin >> value;
+                insertBeginning(value);
+                break;
+
+            case 2:
+                cout << "Enter value: ";
+                cin >> value;
+                insertEnd(value);
+                break;
+
+            case 3:
+                cout << "Enter key and value: ";
+                cin >> key >> value;
+                insertAfter(key, value);
+                break;
+
+            case 4:
+                cout << "Enter key and value: ";
+                cin >> key >> value;
+                insertBefore(key, value);
+                break;
+
+            case 5:
+                cout << "Enter value to delete: ";
+                cin >> key;
+                deleteNode(key);
+                break;
+
+            case 6:
+                cout << "Enter value to search: ";
+                cin >> key;
+                search(key);
+                break;
+
+            case 7:
+                display();
+                break;
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}

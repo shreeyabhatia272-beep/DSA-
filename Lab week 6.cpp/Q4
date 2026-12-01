@@ -1,0 +1,58 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    char data;
+    Node* prev;
+    Node* next;
+};
+
+bool isPalindrome(Node* head) {
+    if (head == NULL)
+        return true;
+
+    Node* left = head;
+    Node* right = head;
+
+    while (right->next != NULL)
+        right = right->next;
+
+    while (left != right && left->prev != right) {
+
+        if (left->data != right->data)
+            return false;
+
+        left = left->next;
+        right = right->prev;
+    }
+
+    return true;
+}
+
+int main() {
+    Node* head = NULL;
+    Node* tail = NULL;
+
+    string s;
+
+    cout << "Enter a word: ";
+    cin >> s;
+
+    for (char ch : s) {
+        Node* n = new Node{ch, tail, NULL};
+
+        if (head == NULL)
+            head = n;
+        else
+            tail->next = n;
+
+        tail = n;
+    }
+
+    if (isPalindrome(head))
+        cout << "True - Palindrome";
+    else
+        cout << "False - Not Palindrome";
+
+    return 0;
+}
